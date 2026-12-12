@@ -175,3 +175,10 @@
     document.getElementById("nextBtn").onclick = next;
     document.getElementById("prevBtn").onclick = prev;
     document.getElementById("markWrongBtn").onclick = () => { if (deck.length) { wrongSet.add(
+      let sx = 0;
+    card.addEventListener("touchstart", e => sx = e.changedTouches[0].screenX, { passive: true });
+    card.addEventListener("touchend", e => { const d = e.changedTouches[0].screenX - sx; if (Math.abs(d) > 50) d < 0 ? next() : prev(); }, { passive: true });
+    render();
+  </script>
+</body>
+</html>
