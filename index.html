@@ -1,0 +1,177 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>Idioms Flashcards (A–W)</title>
+  <style>
+    :root {
+      --bg: #0f172a;
+      --surface: #1e293b;
+      --surface-hover: #334155;
+      --primary: #6366f1;
+      --primary-light: #818cf8;
+      --accent: #38bdf8;
+      --success: #10b981;
+      --danger: #f43f5e;
+      --text: #f8fafc;
+      --text-muted: #94a3b8;
+      --border: rgba(255, 255, 255, 0.12);
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; -webkit-tap-highlight-color: transparent; }
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      background: #0f172a;
+      background-image: radial-gradient(circle at top right, #1e1b4b, #0f172a 65%);
+      color: var(--text);
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      overflow-x: hidden;
+    }
+    header, .controls, .search-wrap, .progress-wrap, .stage, .nav-row, .actions {
+      width: 100%;
+      max-width: 540px;
+      padding-left: 20px;
+      padding-right: 20px;
+    }
+    header { padding-top: 16px; padding-bottom: 8px; display: flex; justify-content: space-between; align-items: center; }
+    .brand { display: flex; align-items: center; gap: 10px; }
+    .brand-badge { background: linear-gradient(135deg, var(--primary), var(--accent)); padding: 5px 10px; border-radius: 10px; font-weight: 800; font-size: 12px; color: #fff; }
+    .brand h1 { font-size: 18px; font-weight: 700; }
+    .stats-pill { background: var(--surface); border: 1px solid var(--border); padding: 6px 12px; border-radius: 999px; font-size: 13px; font-weight: 600; color: var(--accent); }
+    .controls { padding-top: 8px; padding-bottom: 8px; display: flex; gap: 8px; flex-wrap: wrap; }
+    select, .chip-btn, .search-input { background: var(--surface); color: var(--text); border: 1px solid var(--border); padding: 9px 12px; border-radius: 12px; font-family: inherit; font-size: 13px; }
+    select { flex: 1; min-width: 140px; outline: none; }
+    .chip-btn { cursor: pointer; }
+    .chip-btn.active { background: var(--danger); border-color: var(--danger); color: #fff; }
+    .search-wrap { padding-bottom: 8px; }
+    .search-input { width: 100%; outline: none; }
+    .progress-wrap { padding-top: 4px; padding-bottom: 14px; }
+    .progress-track { width: 100%; height: 6px; background: rgba(255,255,255,0.08); border-radius: 999px; overflow: hidden; }
+    .progress-fill { height: 100%; background: linear-gradient(90deg, var(--primary), var(--accent)); width: 0%; transition: width 0.25s ease; }
+    .stage { flex: 1; display: flex; align-items: center; justify-content: center; perspective: 1200px; min-height: 320px; }
+    .card { width: 100%; height: 320px; position: relative; transform-style: preserve-3d; -webkit-transform-style: preserve-3d; transition: transform 0.5s; cursor: pointer; user-select: none; }
+    .card.flipped { transform: rotateY(180deg); -webkit-transform: rotateY(180deg); }
+    .card-face {
+      position: absolute; inset: 0; backface-visibility: hidden; -webkit-backface-visibility: hidden;
+      background: linear-gradient(145deg, #1e293b, #162032); border: 1px solid rgba(255,255,255,0.14);
+      border-radius: 24px; padding: 24px; display: flex; flex-direction: column; justify-content: space-between;
+      box-shadow: 0 18px 36px -14px rgba(0,0,0,0.55);
+    }
+    .card-back { transform: rotateY(180deg); -webkit-transform: rotateY(180deg); background: linear-gradient(145deg, #1e1b4b, #1e293b); border-color: rgba(129,140,248,0.35); }
+    .card-top { display: flex; justify-content: space-between; align-items: center; }
+    .letter-tag { background: rgba(99,102,241,0.22); color: var(--primary-light); padding: 4px 12px; border-radius: 999px; font-size: 12px; font-weight: 700; }
+    .speak-btn { background: rgba(255,255,255,0.1); border: none; color: var(--text); width: 38px; height: 38px; border-radius: 50%; font-size: 16px; cursor: pointer; }
+    .card-body { text-align: center; margin: auto 0; }
+    .idiom-en { font-size: clamp(22px, 5.5vw, 30px); font-weight: 800; line-height: 1.3; color: #fff; }
+    .idiom-th { font-size: clamp(19px, 4.8vw, 24px); font-weight: 600; line-height: 1.45; color: #e0e7ff; }
+    .tap-hint { text-align: center; font-size: 12px; color: var(--text-muted); }
+    .nav-row { padding-top: 14px; padding-bottom: 8px; display: flex; justify-content: space-between; }
+    .nav-btn { background: transparent; border: 1px solid var(--border); color: var(--text-muted); padding: 7px 14px; border-radius: 10px; font-size: 13px; cursor: pointer; }
+    .actions { padding-top: 10px; padding-bottom: 26px; display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+    .btn { border: none; padding: 15px 16px; border-radius: 16px; font-size: 15px; font-weight: 600; cursor: pointer; }
+    .btn-wrong { background: rgba(244,63,94,0.18); color: #fda4af; border: 1px solid rgba(244,63,94,0.35); }
+    .btn-know { background: linear-gradient(135deg, var(--success), #059669); color: #fff; }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="brand"><span class="brand-badge">IDIOMS</span><h1>สำนวนอังกฤษ A–W</h1></div>
+    <div class="stats-pill" id="counter">1 / 1</div>
+  </header>
+  <div class="controls">
+    <select id="groupFilter"><option value="ALL">📚 ทุกหมวด (ทั้งหมด)</option></select>
+    <button class="chip-btn" id="shuffleBtn">🔀 สลับการ์ด</button>
+    <button class="chip-btn" id="reviewBtn">❌ ทบทวน (<span id="wrongCount">0</span>)</button>
+  </div>
+  <div class="search-wrap">
+    <input type="text" class="search-input" id="searchInput" placeholder="🔍 ค้นหาสำนวนภาษาอังกฤษ หรือคำแปล..." />
+  </div>
+  <div class="progress-wrap"><div class="progress-track"><div class="progress-fill" id="progressFill"></div></div></div>
+  <main class="stage">
+    <div class="card" id="flashcard">
+      <div class="card-face card-front">
+        <div class="card-top"><span class="letter-tag" id="frontGroup">A</span><button class="speak-btn" id="speakFront">🔊</button></div>
+        <div class="card-body"><div class="idiom-en" id="frontText">กำลังโหลด...</div></div>
+        <div class="tap-hint">แตะการ์ดเพื่อดูคำแปล • ปัดซ้าย/ขวาเพื่อเลื่อน</div>
+      </div>
+      <div class="card-face card-back">
+        <div class="card-top"><span class="letter-tag" id="backGroup">A</span><button class="speak-btn" id="speakBack">🔊</button></div>
+        <div class="card-body"><div class="idiom-th" id="backText">คำแปล</div></div>
+        <div class="tap-hint">กดปุ่มด้านล่างเพื่อบันทึกผล</div>
+      </div>
+    </div>
+  </main>
+  <div class="nav-row">
+    <button class="nav-btn" id="prevBtn">← ก่อนหน้า</button>
+    <button class="nav-btn" id="resetBtn">รีเซ็ตสถิติ</button>
+    <button class="nav-btn" id="nextBtn">ถัดไป →</button>
+  </div>
+  <div class="actions">
+    <button class="btn btn-wrong" id="markWrongBtn">❌ ยังจำไม่ได้</button>
+    <button class="btn btn-know" id="markKnowBtn">✅ จำได้แล้ว</button>
+  </div>
+
+  <script src="data.js"></script>
+  <script>
+    const DATA = window.IDIOMS_DATA || [];
+    function safeLoad() { try { return JSON.parse(localStorage.getItem("idioms_wrong_v1") || "[]"); } catch(e) { return []; } }
+    function safeSave(a) { try { localStorage.setItem("idioms_wrong_v1", JSON.stringify(a)); } catch(e) {} }
+
+    let currentGroup = "ALL", searchQuery = "", reviewOnly = false, deck = [...DATA], idx = 0;
+    let wrongSet = new Set(safeLoad());
+
+    const card = document.getElementById("flashcard"), fGroup = document.getElementById("frontGroup"),
+          bGroup = document.getElementById("backGroup"), fText = document.getElementById("frontText"),
+          bText = document.getElementById("backText"), counter = document.getElementById("counter"),
+          pFill = document.getElementById("progressFill"), gFilter = document.getElementById("groupFilter"),
+          sInput = document.getElementById("searchInput"), rBtn = document.getElementById("reviewBtn"),
+          wCount = document.getElementById("wrongCount");
+
+    [...new Set(DATA.map(i => i.g))].forEach(g => {
+      const o = document.createElement("option");
+      o.value = g;
+      o.textContent = "หมวด " + g + " (" + DATA.filter(i => i.g === g).length + " คำ)";
+      gFilter.appendChild(o);
+    });
+
+    function saveWrong() { safeSave([...wrongSet]); wCount.textContent = wrongSet.size; }
+    function rebuild(keep = false) {
+      const q = searchQuery.trim().toLowerCase();
+      deck = DATA.filter(i => (currentGroup === "ALL" || i.g === currentGroup) && (!reviewOnly || wrongSet.has(i.en)) && (!q || i.en.toLowerCase().includes(q) || i.th.toLowerCase().includes(q)));
+      if (!keep) idx = 0;
+      if (idx >= deck.length) idx = Math.max(0, deck.length - 1);
+      render();
+    }
+    function render() {
+      wCount.textContent = wrongSet.size;
+      card.classList.remove("flipped");
+      if (!deck.length) {
+        fGroup.textContent = bGroup.textContent = "🎉";
+        fText.textContent = DATA.length ? "ไม่พบข้อมูลในหมวดนี้" : "ไม่พบไฟล์ data.js";
+        bText.textContent = DATA.length ? "ลองเปลี่ยนตัวกรอง" : "กรุณาสร้างไฟล์ data.js ใน GitHub";
+        counter.textContent = "0 / 0"; pFill.style.width = "100%"; return;
+      }
+      const item = deck[idx];
+      const tag = wrongSet.has(item.en) ? "หมวด " + item.g + " • ❌ ทบทวน" : "หมวด " + item.g;
+      fGroup.textContent = bGroup.textContent = tag;
+      fText.textContent = item.en; bText.textContent = item.th;
+      counter.textContent = (idx + 1) + " / " + deck.length;
+      pFill.style.width = (((idx + 1) / deck.length) * 100) + "%";
+    }
+    function speak(e) {
+      e.stopPropagation();
+      if (!deck.length || !("speechSynthesis" in window)) return;
+      try { speechSynthesis.cancel(); const u = new SpeechSynthesisUtterance(deck[idx].en); u.lang = "en-US"; u.rate = 0.92; speechSynthesis.speak(u); } catch(err) {}
+    }
+    function next() { if (deck.length) { idx = (idx + 1) % deck.length; render(); } }
+    function prev() { if (deck.length) { idx = (idx - 1 + deck.length) % deck.length; render(); } }
+
+    card.onclick = () => { if (deck.length) card.classList.toggle("flipped"); };
+    document.getElementById("speakFront").onclick = speak;
+    document.getElementById("speakBack").onclick = speak;
+    document.getElementById("nextBtn").onclick = next;
+    document.getElementById("prevBtn").onclick = prev;
+    document.getElementById("markWrongBtn").onclick = () => { if (deck.length) { wrongSet.add(
